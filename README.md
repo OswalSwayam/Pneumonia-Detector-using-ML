@@ -8,8 +8,6 @@ A transfer-learning CNN that classifies chest X-rays as **Normal** or **Pneumoni
 
 - EfficientNetB0 pretrained on ImageNet, then fine-tuned
 - Patient-wise train/validation split (based on filenames) to reduce data leakage
-- Light augmentation (small rotations and zoom)
-- Class weights for the imbalanced data
 - Decision threshold chosen on validation data, targeting at least 98% recall
 - Grad-CAM heatmaps
 - Upload-and-predict web app
@@ -53,11 +51,9 @@ Red areas pushed the model toward "pneumonia". Each heatmap is scaled to its own
 │   ├── finetune.py    # fine-tune, pick threshold, evaluate
 │   ├── gradcam.py     # heatmaps
 │   ├── app.py         # Streamlit app
-│   └── samples.py     # copy sample test images
-├── notebooks/
-│   └── 01_explore.ipynb
-├── models/            # created by training (*.keras files are not committed)
-├── gradcam.png
+│   └── samples.py     # copy sample test images for web app
+├── models/            # created by training 
+├── gradcam.png        # created by gradcam.py file
 ├── requirements.txt
 └── README.md
 ```
@@ -68,7 +64,7 @@ Use Python 3.12 and run all commands from the project folder.
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate        # Mac/Linux: source .venv/bin/activate
+.venv\Scripts\activate        
 pip install -r requirements.txt
 
 python src/model.py           # 1. train
@@ -77,7 +73,8 @@ python src/gradcam.py         # 3. heatmaps
 python src/samples.py         # 4. sample images for the app
 streamlit run src/app.py      # 5. start the app
 ```
-
+On a CPU, each epoch may take several minutes. 
+The test set stays untouched until the model is final.
 Results may differ slightly between training runs.
 
 ## Limitations
@@ -97,3 +94,11 @@ Results may differ slightly between training runs.
 ## Tech Stack
 
 Python, TensorFlow/Keras, NumPy, scikit-learn, Matplotlib, Pillow, Streamlit
+
+## Credits
+
+- **Dataset:** [Chest X-Ray Images (Pneumonia)](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia), shared on Kaggle by Paul Mooney.
+- **Original data:** Kermany, D., Zhang, K., & Goldbaum, M. (2018). *Labeled Optical Coherence Tomography (OCT) and Chest X-Ray Images for Classification*, Mendeley Data, V2. [doi:10.17632/rscbjbr9sj.2](https://doi.org/10.17632/rscbjbr9sj.2) (CC BY 4.0).
+- **Research paper:** Kermany, D. et al. (2018). *Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning*, Cell, 172(5).
+- **Model:** EfficientNet, by Tan & Le (2019).
+- **Explainability:** Grad-CAM, by Selvaraju et al. (2017).
