@@ -1,0 +1,7 @@
+tensorflow
+kagglehub
+matplotlib
+pillow
+scikit-learn
+ipykernel
+streamlit
