@@ -1,6 +1,6 @@
-# Pneumonia Detector using CNN🫁
+# Pneumonia Detector using CNN 🫁
 
-A transfer-learning CNN that classifies chest X-rays as **Normal** or **Pneumonia**, with Grad-CAM heatmaps showing where the model looks and a small Streamlit app.
+A transfer-learning CNN (Convolutional Neural Network) that classifies chest X-rays as **Normal** or **Pneumonia**, with Grad-CAM heatmaps showing where the model looks and a small Streamlit app.
 
 > ⚠️ **Learning project only.** This is not a medical device and must not be used for diagnosis.
 
@@ -9,7 +9,6 @@ A transfer-learning CNN that classifies chest X-rays as **Normal** or **Pneumoni
 - EfficientNetB0 pretrained on ImageNet, then fine-tuned
 - Patient-wise train/validation split (based on filenames) to reduce data leakage
 - Decision threshold chosen on validation data, targeting at least 98% recall
-- Grad-CAM heatmaps
 - Upload-and-predict web app
 
 ## Dataset
@@ -47,13 +46,13 @@ Red areas pushed the model toward "pneumonia". Each heatmap is scaled to its own
 ```
 ├── src/
 │   ├── data.py        # loading, splitting, augmentation
-│   ├── model.py       # train the frozen model
-│   ├── finetune.py    # fine-tune, pick threshold, evaluate
-│   ├── gradcam.py     # heatmaps
+│   ├── model.py       # Train the frozen model
+│   ├── finetune.py    # Fine-tune, pick threshold, evaluate
+│   ├── gradcam.py     # Heatmaps
 │   ├── app.py         # Streamlit app
-│   └── samples.py     # copy sample test images for web app
-├── models/            # created by training 
-├── gradcam.png        # created by gradcam.py file
+│   └── samples.py     # Copy sample test images to web app
+├── models/            # created by training (*.keras files are not committed)
+├── gradcam.png
 ├── requirements.txt
 └── README.md
 ```
@@ -64,14 +63,15 @@ Use Python 3.12 and run all commands from the project folder.
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate        
+.venv\Scripts\activate        # Mac/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 
-python src/model.py           # 1. train
-python src/finetune.py        # 2. fine-tune and evaluate
-python src/gradcam.py         # 3. heatmaps
-python src/samples.py         # 4. sample images for the app
-streamlit run src/app.py      # 5. start the app
+python src/data.py            # 1. Load the datasets
+python src/model.py           # 2. Train frozen model
+python src/finetune.py        # 3. fine-tune and evaluate
+python src/gradcam.py         # 4. heatmaps
+python src/samples.py         # 5. sample images for the app
+streamlit run src/app.py      # 6. start the app
 ```
 On a CPU, each epoch may take several minutes. 
 The test set stays untouched until the model is final.
@@ -85,12 +85,6 @@ Results may differ slightly between training runs.
 - The model has not been tested on data from other hospitals.
 - Any uploaded image gets a Normal or Pneumonia label, even if it is not a chest X-ray.
 
-## Future Improvements
-
-- Crop image borders or segment the lungs before training
-- Improve precision on normal X-rays
-- Test on an external dataset
-
 ## Tech Stack
 
 Python, TensorFlow/Keras, NumPy, scikit-learn, Matplotlib, Pillow, Streamlit
@@ -100,5 +94,4 @@ Python, TensorFlow/Keras, NumPy, scikit-learn, Matplotlib, Pillow, Streamlit
 - **Dataset:** [Chest X-Ray Images (Pneumonia)](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia), shared on Kaggle by Paul Mooney.
 - **Original data:** Kermany, D., Zhang, K., & Goldbaum, M. (2018). *Labeled Optical Coherence Tomography (OCT) and Chest X-Ray Images for Classification*, Mendeley Data, V2. [doi:10.17632/rscbjbr9sj.2](https://doi.org/10.17632/rscbjbr9sj.2) (CC BY 4.0).
 - **Research paper:** Kermany, D. et al. (2018). *Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning*, Cell, 172(5).
-- **Model:** EfficientNet, by Tan & Le (2019).
-- **Explainability:** Grad-CAM, by Selvaraju et al. (2017).
+- **Reference:** [Keras pneumonia classification example](https://keras.io/examples/vision/xray_classification_with_tpus/) by Amy MiHyun Jang.
