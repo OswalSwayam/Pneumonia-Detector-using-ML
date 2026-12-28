@@ -1,46 +1,52 @@
-Pneumonia Detector 🫁
+# Pneumonia Detector 🫁
 
-A transfer-learning CNN that classifies chest X-rays as Normal or Pneumonia, with Grad-CAM heatmaps showing where the model looks and a small Streamlit app.
+A transfer-learning CNN that classifies chest X-rays as **Normal** or **Pneumonia**, with Grad-CAM heatmaps showing where the model looks and a small Streamlit app.
 
-⚠️ Learning project only. This is not a medical device and must not be used for diagnosis.
+> ⚠️ **Learning project only.** This is not a medical device and must not be used for diagnosis.
 
-Features
-EfficientNetB0 pretrained on ImageNet, then fine-tuned
-Patient-wise train/validation split (based on filenames) to reduce data leakage
-Light augmentation (small rotations and zoom)
-Class weights for the imbalanced data
-Decision threshold chosen on validation data, targeting at least 98% recall
-Grad-CAM heatmaps
-Upload-and-predict web app
-Dataset
+## Features
 
-Chest X-Ray Images (Pneumonia) from Kaggle (5,863 images, 2 classes). It is downloaded automatically with kagglehub and is not included in this repository.
+- EfficientNetB0 pretrained on ImageNet, then fine-tuned
+- Patient-wise train/validation split (based on filenames) to reduce data leakage
+- Light augmentation (small rotations and zoom)
+- Class weights for the imbalanced data
+- Decision threshold chosen on validation data, targeting at least 98% recall
+- Grad-CAM heatmaps
+- Upload-and-predict web app
 
-The original val folder is very small, so train and val are merged and split again. The test folder is kept separate.
+## Dataset
 
-Results
+[Chest X-Ray Images (Pneumonia)](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia) from Kaggle (5,863 images, 2 classes). It is downloaded automatically with `kagglehub` and is not included in this repository.
+
+The original `val` folder is very small, so `train` and `val` are merged and split again. The `test` folder is kept separate.
+
+## Results
 
 Test set of 624 images, threshold ≈ 0.104:
 
-Class	Precision	Recall	F1-score	Images
-Normal	0.97	0.46	0.63	234
-Pneumonia	0.75	0.99	0.86	390
+| Class     | Precision | Recall | F1-score | Images |
+|-----------|-----------|--------|----------|--------|
+| Normal    | 0.97      | 0.46   | 0.63     | 234    |
+| Pneumonia | 0.75      | 0.99   | 0.86     | 390    |
 
-Accuracy: 0.79
+**Accuracy:** 0.79
 
-Actual \ Predicted	Normal	Pneumonia
-Normal	108	126
-Pneumonia	3	387
+| Actual \ Predicted | Normal | Pneumonia |
+|--------------------|--------|-----------|
+| **Normal**         | 108    | 126       |
+| **Pneumonia**      | 3      | 387       |
 
 The model missed only 3 of 390 pneumonia cases, but raised a false alarm on 126 of 234 normal X-rays. Recall was prioritised because a missed pneumonia costs more than a false alarm.
 
-Grad-CAM
+## Grad-CAM
 
-Grad-CAM heatmaps
+![Grad-CAM heatmaps](gradcam.png)
 
 Red areas pushed the model toward "pneumonia". Each heatmap is scaled to its own maximum, so colours are not comparable between images.
 
-Project Structure
+## Project Structure
+
+```
 ├── src/
 │   ├── data.py        # loading, splitting, augmentation
 │   ├── model.py       # train the frozen model
@@ -54,11 +60,13 @@ Project Structure
 ├── gradcam.png
 ├── requirements.txt
 └── README.md
-How to Run
+```
+
+## How to Run
 
 Use Python 3.12 and run all commands from the project folder.
 
-bash
+```bash
 python -m venv .venv
 .venv\Scripts\activate        # Mac/Linux: source .venv/bin/activate
 pip install -r requirements.txt
@@ -68,19 +76,24 @@ python src/finetune.py        # 2. fine-tune and evaluate
 python src/gradcam.py         # 3. heatmaps
 python src/samples.py         # 4. sample images for the app
 streamlit run src/app.py      # 5. start the app
+```
 
 Results may differ slightly between training runs.
 
-Limitations
-The X-rays come from young children, so the model should not be expected to work on adults.
-Many normal X-rays are wrongly flagged as pneumonia.
-Some Grad-CAM heatmaps highlight areas outside the lungs, which suggests the model may rely on shortcuts.
-The model has not been tested on data from other hospitals.
-Any uploaded image gets a Normal or Pneumonia label, even if it is not a chest X-ray.
-Future Improvements
-Crop image borders or segment the lungs before training
-Improve precision on normal X-rays
-Test on an external dataset
-Tech Stack
+## Limitations
+
+- The X-rays come from young children, so the model should not be expected to work on adults.
+- Many normal X-rays are wrongly flagged as pneumonia.
+- Some Grad-CAM heatmaps highlight areas outside the lungs, which suggests the model may rely on shortcuts.
+- The model has not been tested on data from other hospitals.
+- Any uploaded image gets a Normal or Pneumonia label, even if it is not a chest X-ray.
+
+## Future Improvements
+
+- Crop image borders or segment the lungs before training
+- Improve precision on normal X-rays
+- Test on an external dataset
+
+## Tech Stack
 
 Python, TensorFlow/Keras, NumPy, scikit-learn, Matplotlib, Pillow, Streamlit
