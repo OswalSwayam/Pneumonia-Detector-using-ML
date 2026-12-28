@@ -1,4 +1,4 @@
-# Pneumonia Detector 🫁
+# Pneumonia Detector using CNN🫁
 
 A transfer-learning CNN that classifies chest X-rays as **Normal** or **Pneumonia**, with Grad-CAM heatmaps showing where the model looks and a small Streamlit app.
 
